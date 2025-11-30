@@ -1,0 +1,152 @@
+<div class="container mt-5 d-flex justify-content-center">
+
+  <!-- REGISTER FORM -->
+  <div class="card p-4 shadow" style="width: 500px;">
+    <h3 class="text-center mb-4">Shop Owner Registration</h3>
+
+    <form #form="ngForm" (ngSubmit)="register(form)">
+
+      <!-- Owner Name -->
+      <div class="mb-3">
+        <label class="form-label">Owner Name</label>
+        <input
+          type="text"
+          class="form-control"
+          name="ownerName"
+          [(ngModel)]="shopOwnerToUpdate.ownerName"
+          required>
+      </div>
+
+      <!-- Shop Name -->
+      <div class="mb-3">
+        <label class="form-label">Shop Name</label>
+        <input
+          type="text"
+          class="form-control"
+          name="shopName"
+          [(ngModel)]="shopOwnerToUpdate.shopName"
+          required>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input
+          type="email"
+          class="form-control"
+          name="email"
+          [(ngModel)]="shopOwnerToUpdate.email"
+          required>
+      </div>
+
+      <!-- Phone -->
+      <div class="mb-3">
+        <label class="form-label">Phone Number</label>
+        <input
+          type="text"
+          class="form-control"
+          name="phoneNumber"
+          [(ngModel)]="shopOwnerToUpdate.phoneNumber"
+          required>
+      </div>
+
+      <!-- Address -->
+      <div class="mb-3">
+        <label class="form-label">Address</label>
+        <input
+          type="text"
+          class="form-control"
+          name="address"
+          [(ngModel)]="shopOwnerToUpdate.address"
+          required>
+      </div>
+
+      <!-- GST -->
+      <div class="mb-3">
+        <label class="form-label">GST Number</label>
+        <input
+          type="text"
+          class="form-control"
+          name="gstNumber"
+          [(ngModel)]="shopOwnerToUpdate.gstNumber"
+          required>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input
+          type="password"
+          class="form-control"
+          name="password"
+          [(ngModel)]="shopOwnerToUpdate.password"
+          required>
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-primary w-100"
+        [disabled]="form.invalid">
+        Register
+      </button>
+    </form>
+  </div>
+</div>
+
+<hr class="my-5">
+
+<!-- SHOP OWNER TABLE -->
+<div class="container">
+  <h3 class="text-center mb-4">Shop Owners List</h3>
+
+  <table class="table table-bordered text-center">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Owner</th>
+        <th>Shop</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>GST</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let owner of shopOwners">
+        <td>{{ owner.id }}</td>
+        <td>{{ owner.ownerName }}</td>
+        <td>{{ owner.shopName }}</td>
+        <td>{{ owner.email }}</td>
+        <td>{{ owner.phoneNumber }}</td>
+        <td>{{ owner.gstNumber }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm me-2" (click)="edit(owner)">Edit</button>
+          <button class="btn btn-danger btn-sm" (click)="deleteShopOwner(owner)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- UPDATE MODAL -->
+<div *ngIf="shopOwnerToUpdate.id" class="update-overlay">
+  <div class="card p-4" style="width: 400px;">
+    <h4 class="text-center mb-3">Update Shop Owner</h4>
+
+    <form (ngSubmit)="updateShopOwner()">
+      <input type="text" class="form-control mb-2" [(ngModel)]="shopOwnerToUpdate.ownerName" name="ownerName">
+      <input type="text" class="form-control mb-2" [(ngModel)]="shopOwnerToUpdate.shopName" name="shopName">
+      <input type="text" class="form-control mb-2" [(ngModel)]="shopOwnerToUpdate.phoneNumber" name="phoneNumber">
+      <input type="text" class="form-control mb-2" [(ngModel)]="shopOwnerToUpdate.address" name="address">
+
+      <div class="d-flex justify-content-between mt-3">
+        <button type="submit" class="btn btn-success">Update</button>
+        <button type="button" class="btn btn-secondary"
+          (click)="shopOwnerToUpdate = { id: null, ownerName:'', shopName:'', email:'', phoneNumber:'', address:'', gstNumber:'', password:'' }">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
